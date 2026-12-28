@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kod Rotası: web, mobil, tasarım ve veri alanlarında proje yaparak öğreten yazılım kursu.">
+  <title>Kod Rotası | Yazılım Kursu</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <script>
+    document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('tema') || 'light');
+  </script>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#anaMenu" data-bs-root-margin="-80px 0px -55%" data-bs-threshold="0,0.1,0.5,1" tabindex="0">
+
+  <nav class="navbar navbar-expand-lg bg-body sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4 d-flex align-items-center gap-2" href="#anasayfa">
+        <img src="assets/logo.svg" width="34" height="34" alt=""> Kod Rotası
+      </a>
+      <div class="d-flex align-items-center gap-2 order-lg-last ms-lg-3">
+        <button id="temaButonu" class="btn btn-link nav-link px-2" type="button" aria-label="Açık veya koyu temaya geç">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#anaMenu"
+          aria-controls="anaMenu" aria-label="Menüyü aç">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="anaMenu" aria-labelledby="menuBasligi">
+        <div class="offcanvas-header border-bottom">
+          <h2 class="offcanvas-title h5 fw-bold" id="menuBasligi">Menü</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="#anasayfa">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#kurslar">Kurslar</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sss">Sorular</a></li>
+            <li class="nav-item"><a class="nav-link" href="#iletisim">İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="anasayfa" class="hero text-white py-5">
+      <div class="container py-lg-5">
+        <div class="row align-items-center gy-5">
+          <div class="col-12 col-lg-6">
+            <h1 class="display-4 fw-bold mb-3">Kod yazmayı proje yaparak öğren</h1>
+            <p class="lead opacity-75 mb-4">
+              Kod Rotası'nda her kurs çalışan bir projeyle biter. Akşam ve hafta sonu gruplarıyla
+              okulunu ya da işini aksatmadan katılabilirsin.
+            </p>
+            <div class="d-grid d-sm-flex gap-3">
+              <button type="button" class="btn btn-warning btn-lg fw-semibold px-4" data-bs-toggle="modal"
+                data-bs-target="#kayitModal" data-kurs="web">Hızlı Kayıt</button>
+              <a href="#kurslar" class="btn btn-outline-light btn-lg px-4">Kursları İncele</a>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="bg-black rounded-4 shadow-lg overflow-hidden" data-bs-theme="dark">
+              <div class="d-flex align-items-center gap-2 px-3 py-2 border-bottom small text-white-50">
+                <i class="bi bi-filetype-js text-warning"></i> ilk-hafta.js
+              </div>
+              <pre class="p-3 p-md-4 mb-0 text-white"><code class="text-reset"><span class="text-info">const</span> ilkHafta = {
+  pazartesi: <span class="text-warning">"HTML iskeleti"</span>,
+  carsamba: <span class="text-warning">"İlk sayfan yayında"</span>,
+  odev: <span class="text-warning">"Kendi tanıtım sayfan"</span>
+};
+
+<span class="text-info">if</span> (takildin) {
+  soruSaati.<span class="text-success-emphasis">katil</span>(<span class="text-warning">"Cuma 18.00"</span>);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kurslar" class="py-5 bg-marka">
+      <div class="container py-lg-4">
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-12 col-lg-6">
+            <h2 class="display-6 fw-bold mb-2">Kurslar</h2>
+            <p class="text-body-secondary mb-0">Alanını seç, ders günü ve ücret için detaylara bak.</p>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="d-flex flex-wrap gap-2 justify-content-lg-end" role="group" aria-label="Kursları filtrele">
+              <button type="button" class="btn btn-outline-primary active" data-filtre="hepsi" aria-pressed="true">Hepsi</button>
+              <button type="button" class="btn btn-outline-primary" data-filtre="web" aria-pressed="false">Web</button>
+              <button type="button" class="btn btn-outline-primary" data-filtre="mobil" aria-pressed="false">Mobil</button>
+              <button type="button" class="btn btn-outline-primary" data-filtre="tasarim" aria-pressed="false">Tasarım</button>
+              <button type="button" class="btn btn-outline-primary" data-filtre="veri" aria-pressed="false">Veri</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4" data-tur="web">
+          <div class="card h-100 rounded-4 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="bi bi-window-stack fs-1 lh-1 text-primary"></i>
+                <span class="small text-body-secondary">Başlangıç</span>
+              </div>
+              <h3 class="card-title h4 fw-bold">Web Geliştirme</h3>
+              <p class="card-text text-body-secondary">HTML, CSS, JavaScript ve Bootstrap ile sıfırdan duyarlı bir site hazırlayıp yayına alırsın.</p>
+              <p class="small mb-4"><i class="bi bi-clock me-2"></i>12 hafta</p>
+              <button type="button" class="btn btn-outline-primary mt-auto align-self-start" data-bs-toggle="modal"
+                data-bs-target="#kayitModal" data-kurs="web">Detayları Gör</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-tur="tasarim">
+          <div class="card h-100 rounded-4 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="bi bi-vector-pen fs-1 lh-1 text-primary"></i>
+                <span class="small text-body-secondary">Başlangıç</span>
+              </div>
+              <h3 class="card-title h4 fw-bold">Arayüz Tasarımı</h3>
+              <p class="card-text text-body-secondary">Renk, yazı ve boşluk kullanımını öğrenir, Figma'da tıklanabilir bir uygulama taslağı çizersin.</p>
+              <p class="small mb-4"><i class="bi bi-clock me-2"></i>8 hafta</p>
+              <button type="button" class="btn btn-outline-primary mt-auto align-self-start" data-bs-toggle="modal"
+                data-bs-target="#kayitModal" data-kurs="tasarim">Detayları Gör</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-tur="mobil">
+          <div class="card h-100 rounded-4 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="bi bi-phone fs-1 lh-1 text-primary"></i>
+                <span class="small text-body-secondary">Orta</span>
+              </div>
+              <h3 class="card-title h4 fw-bold">Mobil Uygulama</h3>
+              <p class="card-text text-body-secondary">React Native ile Android ve iOS'ta çalışan, veri kaydeden bir uygulama geliştirirsin.</p>
+              <p class="small mb-4"><i class="bi bi-clock me-2"></i>14 hafta</p>
+              <button type="button" class="btn btn-outline-primary mt-auto align-self-start" data-bs-toggle="modal"
+                data-bs-target="#kayitModal" data-kurs="mobil">Detayları Gör</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-tur="veri">
+          <div class="card h-100 rounded-4 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="bi bi-terminal fs-1 lh-1 text-primary"></i>
+                <span class="small text-body-secondary">Başlangıç</span>
+              </div>
+              <h3 class="card-title h4 fw-bold">Python ile Programlama</h3>
+              <p class="card-text text-body-secondary">Değişkenden fonksiyona temel konuları küçük oyunlar ve günlük işleri kolaylaştıran araçlarla öğrenirsin.</p>
+              <p class="small mb-4"><i class="bi bi-clock me-2"></i>10 hafta</p>
+              <button type="button" class="btn btn-outline-primary mt-auto align-self-start" data-bs-toggle="modal"
+                data-bs-target="#kayitModal" data-kurs="python">Detayları Gör</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-tur="veri">
+          <div class="card h-100 rounded-4 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="bi bi-bar-chart-line fs-1 lh-1 text-primary"></i>
+                <span class="small text-body-secondary">Orta</span>
+              </div>
+              <h3 class="card-title h4 fw-bold">Veri Analizi</h3>
+              <p class="card-text text-body-secondary">Gerçek tabloları temizler, grafiğe döker ve bulduklarını kısa bir raporla anlatırsın.</p>
+              <p class="small mb-4"><i class="bi bi-clock me-2"></i>10 hafta</p>
+              <button type="button" class="btn btn-outline-primary mt-auto align-self-start" data-bs-toggle="modal"
+                data-bs-target="#kayitModal" data-kurs="veri">Detayları Gör</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4" data-tur="web">
+          <div class="card h-100 rounded-4 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="bi bi-hdd-network fs-1 lh-1 text-primary"></i>
+                <span class="small text-body-secondary">Orta</span>
+              </div>
+              <h3 class="card-title h4 fw-bold">Sunucu Tarafı</h3>
+              <p class="card-text text-body-secondary">Node.js ve veritabanı ile giriş sistemi olan bir API yazar, web sitene bağlarsın.</p>
+              <p class="small mb-4"><i class="bi bi-clock me-2"></i>12 hafta</p>
+              <button type="button" class="btn btn-outline-primary mt-auto align-self-start" data-bs-toggle="modal"
+                data-bs-target="#kayitModal" data-kurs="sunucu">Detayları Gör</button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sss" class="py-5">
+      <div class="container py-lg-4">
+        <div class="row g-4">
+          <div class="col-12 col-lg-4">
+            <h2 class="display-6 fw-bold">Sıkça Sorulan Sorular</h2>
+            <p class="text-body-secondary mb-0">Aradığın cevap burada yoksa aşağıdaki formdan bize yazabilirsin.</p>
+          </div>
+          <div class="col-12 col-lg-8">
+            <div class="accordion accordion-flush" id="sssListesi">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button fs-5 px-0" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#cevap1" aria-expanded="true" aria-controls="cevap1">Hiç kod yazmadım, katılabilir miyim?</button>
+              </h3>
+              <div id="cevap1" class="accordion-collapse collapse show" data-bs-parent="#sssListesi">
+                <div class="accordion-body px-0 text-body-secondary">Evet. Başlangıç seviyesindeki kurslar bilgisayarı günlük işlerde kullanan herkese uygundur. İlk hafta gerekli programları birlikte kurarız.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fs-5 px-0" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#cevap2" aria-expanded="false" aria-controls="cevap2">Dersler yüz yüze mi, çevrim içi mi?</button>
+              </h3>
+              <div id="cevap2" class="accordion-collapse collapse" data-bs-parent="#sssListesi">
+                <div class="accordion-body px-0 text-body-secondary">İkisi de var. Dersler Kırşehir'deki sınıfımızda yapılır, aynı anda canlı yayınlanır. Hangisinden katılacağını her hafta kendin seçersin.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fs-5 px-0" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#cevap3" aria-expanded="false" aria-controls="cevap3">Bir dersi kaçırırsam ne olur?</button>
+              </h3>
+              <div id="cevap3" class="accordion-collapse collapse" data-bs-parent="#sssListesi">
+                <div class="accordion-body px-0 text-body-secondary">Her dersin kaydı aynı gece yüklenir ve kurs bittikten sonra 6 ay açık kalır. Takıldığın yeri haftalık soru saatinde sorabilirsin.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fs-5 px-0" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#cevap4" aria-expanded="false" aria-controls="cevap4">Kurs sonunda belge alıyor muyum?</button>
+              </h3>
+              <div id="cevap4" class="accordion-collapse collapse" data-bs-parent="#sssListesi">
+                <div class="accordion-body px-0 text-body-secondary">Derslerin en az yüzde 70'ine katılan ve bitirme projesini teslim edenlere katılım belgesi verilir.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fs-5 px-0" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#cevap5" aria-expanded="false" aria-controls="cevap5">Ödemeyi taksitle yapabilir miyim?</button>
+              </h3>
+              <div id="cevap5" class="accordion-collapse collapse" data-bs-parent="#sssListesi">
+                <div class="accordion-body px-0 text-body-secondary">Ücreti kurs süresince eşit taksitlere bölebilirsin. İlk iki ders sonunda vazgeçersen ücretin tamamı iade edilir.</div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="min-vh-100 d-flex align-items-center py-5 bg-marka">
+      <div class="container py-lg-4">
+        <div class="row gy-5">
+          <div class="col-12 col-lg-5">
+            <h2 class="display-6 fw-bold">İletişim</h2>
+            <p class="text-body-secondary mb-4">Kayıt, ücret ya da ders programı hakkında sorularını yaz.</p>
+            <ul class="list-unstyled d-grid gap-3 mb-0">
+              <li class="d-flex gap-3"><i class="bi bi-geo-alt text-primary fs-5"></i> Ahi Evran Mah. Atatürk Cad. No: 24, Kırşehir</li>
+              <li class="d-flex gap-3"><i class="bi bi-telephone text-primary fs-5"></i> 0386 000 00 00</li>
+              <li class="d-flex gap-3"><i class="bi bi-clock text-primary fs-5"></i> Hafta içi 10.00 - 21.00, hafta sonu 09.00 - 17.00</li>
+            </ul>
+          </div>
+          <div class="col-12 col-lg-7">
+            <form class="needs-validation card border-0 rounded-4 shadow-sm p-4" novalidate>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="adSoyad" placeholder="Ad Soyad" pattern=".{3,}" autocomplete="name" required>
+                    <label for="adSoyad">Ad Soyad</label>
+                    <div class="invalid-feedback">Adını ve soyadını yaz (en az 3 harf).</div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="eposta" placeholder="E-posta" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" autocomplete="email" required>
+                    <label for="eposta">E-posta</label>
+                    <div class="invalid-feedback">Geçerli bir e-posta yaz (ornek@mail.com).</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <select class="form-select" id="konu" required>
+                      <option value="" selected disabled>Bir konu seç</option>
+                      <option value="kayit">Kurs kaydı</option>
+                      <option value="ucret">Ücret ve ödeme</option>
+                      <option value="program">Ders programı</option>
+                      <option value="diger">Diğer</option>
+                    </select>
+                    <label for="konu">Konu</label>
+                    <div class="invalid-feedback">Listeden bir konu seç.</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="mesaj" class="form-label">Mesaj</label>
+                  <textarea class="form-control" id="mesaj" rows="4" required></textarea>
+                  <div class="invalid-feedback">Mesaj alanı boş bırakılamaz.</div>
+                </div>
+                <div class="col-12 d-grid d-sm-block">
+                  <button type="submit" class="btn btn-primary btn-lg px-5">Gönder</button>
+                </div>
+              </div>
+              <div id="formSonucu" class="alert alert-success d-none mt-3 mb-0" role="status">
+                Bilgilerin eksiksiz, teşekkürler. Bu bir ders projesi olduğu için mesaj bir sunucuya gönderilmez.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hero text-white py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 text-center text-md-start">
+        <div>
+          <p class="h5 fw-bold mb-1">Kod Rotası</p>
+          <p class="small text-white-50 mb-0">&copy; 2026 Kod Rotası. Tüm hakları saklıdır.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="https://www.instagram.com" class="btn btn-outline-light" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.youtube.com" class="btn btn-outline-light" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.linkedin.com/in/mahmut-tan-37babb3a8/" class="btn btn-outline-light" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://github.com/MahmutTan/kod-rotasi" class="btn btn-outline-light" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="kayitModal" tabindex="-1" aria-labelledby="kayitBasligi" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h2 class="modal-title h4 fw-bold" id="kayitBasligi">Hızlı Kayıt Özeti</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body">
+          <label for="kursSecimi" class="form-label">Kurs</label>
+          <select class="form-select mb-3" id="kursSecimi">
+            <option value="web">Web Geliştirme</option>
+            <option value="tasarim">Arayüz Tasarımı</option>
+            <option value="mobil">Mobil Uygulama</option>
+            <option value="python">Python ile Programlama</option>
+            <option value="veri">Veri Analizi</option>
+            <option value="sunucu">Sunucu Tarafı</option>
+          </select>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between gap-3 px-0"><span>Süre</span><span id="ozetSure" class="fw-semibold text-end"></span></li>
+            <li class="list-group-item d-flex justify-content-between gap-3 px-0"><span>Ders günü</span><span id="ozetGun" class="fw-semibold text-end"></span></li>
+            <li class="list-group-item d-flex justify-content-between gap-3 px-0"><span>Başlangıç</span><span id="ozetBaslangic" class="fw-semibold text-end"></span></li>
+            <li class="list-group-item d-flex justify-content-between gap-3 px-0"><span>Ücret</span><span id="ozetUcret" class="fw-semibold text-end"></span></li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-link link-secondary" data-bs-dismiss="modal">Kapat</button>
+          <button type="button" class="btn btn-primary" id="formaGec">Kayıt Formuna Geç</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
