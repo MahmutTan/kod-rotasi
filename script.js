@@ -77,6 +77,12 @@ menu.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
+const yukariCik = document.getElementById('yukariCik');
+
+window.addEventListener('scroll', () => {
+  yukariCik.classList.toggle('d-none', window.scrollY < 300);
+});
+
 const filtreButonlari = document.querySelectorAll('[data-filtre]');
 
 filtreButonlari.forEach((buton) => {
