@@ -58,6 +58,11 @@ h3,
   --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
 }
 
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--bs-primary);
+  --bs-dropdown-link-active-color: var(--marka-yazi);
+}
+
 .navbar {
   --bs-navbar-active-color: var(--bs-primary);
 }
@@ -79,4 +84,12 @@ h3,
 
 .hero {
   background-color: #0b2f2c;
+}
+
+#kurslar .card {
+  transition: transform 0.2s;
+}
+
+#kurslar .card:hover {
+  transform: translateY(-4px);
 }
